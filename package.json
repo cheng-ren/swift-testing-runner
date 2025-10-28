@@ -1,0 +1,95 @@
+{
+  "name": "swift-testing-runner",
+  "displayName": "Swift Testing Runner",
+  "description": "Run Swift Testing tests directly from the editor, similar to Xcode",
+  "version": "0.1.0",
+  "publisher": "rencheng",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Testing",
+    "Programming Languages"
+  ],
+  "keywords": [
+    "swift",
+    "testing",
+    "test",
+    "xcode",
+    "swift-testing",
+    "test-runner",
+    "spm",
+    "swift-package-manager"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rencheng/swift-testing-runner.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rencheng/swift-testing-runner/issues"
+  },
+  "activationEvents": [
+    "onLanguage:swift"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "swift-testing-runner.runTest",
+        "title": "Run Swift Test",
+        "icon": "$(play)"
+      },
+      {
+        "command": "swift-testing-runner.runSuite",
+        "title": "Run Swift Test Suite",
+        "icon": "$(run-all)"
+      },
+      {
+        "command": "swift-testing-runner.debugTest",
+        "title": "Debug Swift Test",
+        "icon": "$(debug)"
+      },
+      {
+        "command": "swift-testing-runner.runAllTests",
+        "title": "Run All Swift Tests"
+      }
+    ],
+    "configuration": {
+      "title": "Swift Testing Runner",
+      "properties": {
+        "swiftTestingRunner.projectPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to .xcodeproj or Package.swift (auto-detected if empty)"
+        },
+        "swiftTestingRunner.scheme": {
+          "type": "string",
+          "default": "",
+          "description": "Xcode scheme name (auto-detected if empty)"
+        },
+        "swiftTestingRunner.showInlineResults": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show test results inline in the editor"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^18.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^5.0.0"
+  }
+}
+
